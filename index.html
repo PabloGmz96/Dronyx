@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial</head>-scale=1" />
+    <meta name="description" content="Dronyx is a shared delivery workspace for customers and operations teams in San Salvador." />
+    <title>Dronyx — Delivery workspace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+    <header class="site-header">
+      <a class="brand" href="#workspace" aria-label="Dronyx home"><span class="brand-mark" aria-hidden="true">✳</span> DRONYX<span class="period">.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#send">Send</a>
+        <a href="#activity">Activity</a>
+        <a href="#support">Support</a>
+      </nav>
+      <button class="profile" type="button" aria-label="Open profile">PG</button>
+    </header>
+
+    <main id="workspace" class="workspace">
+      <section class="welcome" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span></span> SAN SALVADOR, EL SALVADOR</p>
+          <h1 id="page-title">The city,<br /><em>within reach.</em></h1>
+          <p>Arrange a lightweight delivery or keep an eye on the network from one shared workspace.</p>
+        </div>
+        <div class="network-state" aria-label="Network status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div><strong>Network online</strong><small>12 aircraft available now</small></div>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Dronyx workspace">
+        <article class="delivery-card" id="send" aria-labelledby="send-title">
+          <div class="card-heading">
+            <div><p class="eyebrow">NEW DELIVERY</p><h2 id="send-title">Where to<span class="period">?</span></h2></div>
+            <span class="step">01 / 02</span>
+          </div>
+
+          <form>
+            <label class="field-label" for="pickup">PICKUP</label>
+            <div class="location-field"><span class="location-icon pickup-icon" aria-hidden="true"></span><input id="pickup" name="pickup" value="Zona Rosa, San Salvador" /></div>
+            <label class="field-label" for="destination">DESTINATION</label>
+            <div class="location-field"><span class="location-icon destination-icon" aria-hidden="true"></span><input id="destination" name="destination" placeholder="Enter a drop-off location" /></div>
+
+            <fieldset>
+              <legend>WHAT ARE WE FLYING?</legend>
+              <div class="cargo-options">
+                <button class="cargo is-selected" type="button" aria-pressed="true"><span aria-hidden="true">✳</span>Food</button>
+                <button class="cargo" type="button" aria-pressed="false"><span aria-hidden="true">□</span>Parcel</button>
+                <button class="cargo" type="button" aria-pressed="false"><span aria-hidden="true">◇</span>Goods</button>
+                <button class="cargo" type="button" aria-pressed="false"><span aria-hidden="true">▤</span>Documents</button>
+              </div>
+            </fieldset>
+            <div class="delivery-footer"><span><strong>Up to 5 kg</strong> · Eligible lightweight goods</span><button class="primary-button" type="button">Continue <span aria-hidden="true">→</span></button></div>
+          </form>
+        </article>
+
+        <article class="map-card" aria-labelledby="map-title">
+          <div class="map-heading"><div><p class="eyebrow">LIVE OVERVIEW</p><h2 id="map-title">In motion<span class="period">.</span></h2></div><button class="icon-button" type="button" aria-label="Expand map">⤢</button></div>
+          <div class="map-scene" role="img" aria-label="Illustrative city delivery map showing a route from Zona Rosa to Centro Histórico">
+            <span class="street street-one"></span><span class="street street-two"></span><span class="street street-three"></span><span class="park"></span><span class="water"></span>
+            <span class="route"><i></i></span><span class="map-pin origin">A</span><span class="map-pin destination">B</span><span class="drone" aria-hidden="true">✳</span>
+            <div class="map-label label-origin">ZONA ROSA</div><div class="map-label label-destination">CENTRO HISTÓRICO</div>
+            <div class="map-key"><span><i class="key-route"></i> Active route</span><span><i class="key-drone">✳</i> Aircraft</span></div>
+          </div>
+          <div class="map-summary"><div><span class="status-dot" aria-hidden="true"></span><strong>3 deliveries airborne</strong></div><span>Updated just now</span></div>
+        </article>
+
+        <aside class="activity-card" id="activity" aria-labelledby="activity-title">
+          <div class="card-heading"><div><p class="eyebrow">SHARED ACTIVITY</p><h2 id="activity-title">Today<span class="period">.</span></h2></div><a href="#support">View all</a></div>
+          <ol class="activity-list">
+            <li><span class="activity-icon ready" aria-hidden="true">✓</span><div><strong>Order #DX-2048 delivered</strong><p>Colonia Escalón · 12:42</p></div><span class="activity-state">Complete</span></li>
+            <li><span class="activity-icon moving" aria-hidden="true">↗</span><div><strong>Order #DX-2051 is airborne</strong><p>Zona Rosa · arriving in 8 min</p></div><span class="activity-state">Tracking</span></li>
+            <li><span class="activity-icon pending" aria-hidden="true">·</span><div><strong>Pickup awaiting confirmation</strong><p>Mercado Central · #DX-2054</p></div><span class="activity-state">Action needed</span></li>
+          </ol>
+          <div class="operations-note"><span aria-hidden="true">✳</span><div><strong>Operations view</strong><p>All flights are clear for current weather conditions.</p></div><a href="#support" aria-label="Open operations details">→</a></div>
+        </aside>
+      </section>
+    </main>
+
+    <footer id="support"><span>DRONYX<span class="period">.</span></span><p>One workspace for every handoff.</p><a href="mailto:hello@dronyx.example">Contact support ↗</a></footer>
+
+    <script>
+      document.querySelectorAll('.cargo').forEach((option) => {
+        option.addEventListener('click', () => {
+          document.querySelectorAll('.cargo').forEach((item) => {
+            const selected = item === option;
+            item.classList.toggle('is-selected', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

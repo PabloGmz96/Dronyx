@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.bun-tmp/
+.bun-cache/
+.env
+.env.*
+!.env.example

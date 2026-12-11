@@ -1,0 +1,73 @@
+---
+import 'leaflet/dist/leaflet.css';
+import '../../styles.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <meta name="description" content="Plan a lightweight delivery and follow the shared simulated drone network over San Salvador." />
+    <title>Dronyx — San Salvador live map</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to map</a>
+    <div class="app-frame">
+      <header class="app-header">
+        <a class="app-brand" href="#main" aria-label="Dronyx home"><span class="app-brand-icon" aria-hidden="true">✳</span> DRONYX<span class="period">.</span></a>
+        <span class="header-location"><span class="pulse-dot" aria-hidden="true"></span> SAN SALVADOR, EL SALVADOR</span>
+        <span class="header-tag">THE CITY, WITHIN REACH <span aria-hidden="true">↗</span></span>
+      </header>
+
+      <main id="main" class="app-main">
+        <section class="map-section" aria-labelledby="map-title">
+          <div class="intro-row">
+            <div>
+              <p class="app-eyebrow">THE DRONYX NETWORK <span class="eyebrow-line"></span> LIVE MAP</p>
+              <h1 id="map-title">Every delivery.<br /><em>One city.</em></h1>
+              <p class="intro-copy" id="network-copy">Pick two points on the map to start a delivery in the San Salvador pilot zone and follow its estimated route.</p>
+            </div>
+            <div class="live-badge"><span class="pulse-dot" aria-hidden="true"></span><span id="connection-label" role="status" aria-live="polite">Connecting…</span></div>
+          </div>
+          <div class="map-shell">
+            <div id="map" role="application" aria-label="Interactive San Salvador delivery map. Select a pickup and a destination by clicking inside the highlighted service zone."></div>
+            <div class="map-top-note"><span class="note-icon" aria-hidden="true">⌖</span><span><strong>SAN SALVADOR</strong><small>Central pilot service zone</small></span></div>
+            <div class="map-legend" aria-label="Map key"><span><i class="legend-swatch zone"></i> Service zone</span><span><i class="legend-swatch route"></i> Flight path</span><span><i class="legend-swatch aircraft">✳</i> Estimated position</span></div>
+            <div class="map-instruction" id="map-instruction" role="status" aria-live="polite">01 / Select a pickup point inside the service zone</div>
+          </div>
+          <div class="map-bottom"><span><span class="pulse-dot" aria-hidden="true"></span> <strong id="active-count">0</strong> airborne <span class="bottom-divider">/</span> <strong id="total-count">0</strong> total deliveries</span><span>Simulated routes · Not actual aircraft telemetry</span></div>
+        </section>
+
+        <aside class="side-panel" aria-label="Delivery setup and shared activity">
+          <div class="side-topline"><span>01 / DISPATCH</span><span class="side-spark" aria-hidden="true">✳</span></div>
+          <div class="side-heading"><p class="app-eyebrow">NEW DELIVERY</p><h2>Let's get<br />it <em>moving.</em></h2><p>Tell us what you're sending, then choose your stops on the map.</p></div>
+          <form id="delivery-form">
+            <fieldset class="cargo-fieldset">
+              <legend>WHAT ARE WE FLYING?</legend>
+              <div class="cargo-grid">
+                <label class="cargo-choice"><input type="radio" name="cargo" value="Food" checked /><span><b aria-hidden="true">✳</b> Food</span></label>
+                <label class="cargo-choice"><input type="radio" name="cargo" value="Parcel" /><span><b aria-hidden="true">□</b> Parcel</span></label>
+                <label class="cargo-choice"><input type="radio" name="cargo" value="Goods" /><span><b aria-hidden="true">◇</b> Goods</span></label>
+                <label class="cargo-choice"><input type="radio" name="cargo" value="Documents" /><span><b aria-hidden="true">▤</b> Documents</span></label>
+              </div>
+            </fieldset>
+            <div class="weight-row"><label for="weight">PACKAGE WEIGHT</label><div class="weight-input"><input id="weight" name="weight" type="number" min="0.1" max="5" step="0.1" value="1.0" required /><span>KG</span></div></div>
+            <div class="stop-heading">ROUTE <span>CLICK THE MAP TO SET EACH STOP</span></div>
+            <button id="pickup-button" type="button" class="stop-button is-active" aria-pressed="true"><span class="stop-marker pickup-marker">A</span><span><strong>Pickup point</strong><small id="pickup-value">Select on map</small></span><span class="stop-arrow" aria-hidden="true">↗</span></button>
+            <div class="stop-connector" aria-hidden="true"></div>
+            <button id="dropoff-button" type="button" class="stop-button" aria-pressed="false"><span class="stop-marker dropoff-marker">B</span><span><strong>Drop-off point</strong><small id="dropoff-value">Select on map</small></span><span class="stop-arrow" aria-hidden="true">↗</span></button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite">Deliveries stay within the highlighted San Salvador zone.</p>
+            <button id="submit-button" class="submit-button" type="submit" disabled>Launch delivery <span aria-hidden="true">↗</span></button>
+            <p class="simulation-note">Demo only: trips move on a 4-minute estimated route. No physical drone is dispatched.</p>
+          </form>
+          <section class="activity-section" aria-labelledby="activity-title"><div class="activity-heading"><div><p class="app-eyebrow">THE CITY IN MOTION</p><h3 id="activity-title">All deliveries<span class="period">.</span></h3></div><span id="activity-count">00</span></div><p class="activity-hint">Select a trip to follow it on the map.</p><ol id="delivery-list" class="delivery-list" aria-live="polite"><li class="empty-activity">Connecting to the network…</li></ol></section>
+          <footer class="side-footer">BUILT FOR SAN SALVADOR <span>✳</span> FLIGHT PATHS ARE ESTIMATES</footer>
+        </aside>
+      </main>
+    </div>
+    <script>
+      import '../lib/map.js';
+    </script>
+  </body>
+</html>

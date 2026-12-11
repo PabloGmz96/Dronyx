@@ -1,0 +1,17 @@
+{
+  "name": "dronyx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0",
+    "astro": "^5.0.0",
+    "leaflet": "^1.9.4"
+  }
+}
